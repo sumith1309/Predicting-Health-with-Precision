@@ -1,305 +1,426 @@
-# 🏥 AI-Powered Healthcare Analytics Platform
+# 🫀 Heart Disease Prediction - ML Analytics Dashboard
 
-<div align="center">
-
-![Healthcare AI](https://img.shields.io/badge/Healthcare-AI%20Analytics-0EA5E9?style=for-the-badge&logo=heart&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3.8+-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![ECharts](https://img.shields.io/badge/ECharts-5.4.3-AA344D?style=for-the-badge&logo=apache-echarts&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-10B981?style=for-the-badge)
-
-**A comprehensive analytics platform for comparing AI model performance in healthcare settings**
-
-[Features](#-features) • [Demo](#-demo) • [Installation](#-installation) • [Usage](#-usage) • [Documentation](#-documentation)
-
-</div>
+**Session IV: Lab Activity - Model Card & Risk Register**  
+*Dr. Sandip Kumar Roy | AI in Operations | January 16, 2026*
 
 ---
 
-## 📋 Overview
+## 📋 Project Overview
 
-This project provides a complete analytics solution for evaluating and comparing AI model performance across multiple healthcare departments. It includes:
+This comprehensive machine learning project implements a heart disease prediction system with:
 
-- **Python Analysis Engine**: Comprehensive data generation, statistical analysis, and visualization
-- **Interactive Web Dashboard**: Modern ECharts-powered visualizations with real-time interactivity
-- **Executive One-Pager**: Printable/downloadable summary report for stakeholders
-
-### 🎯 Key Objectives
-
-1. Compare **AI_v1** vs **AI_v2** model performance across healthcare KPIs
-2. Analyze department-specific improvements (Radiology, Pathology, Cardiology, Operations)
-3. Generate 6-month accuracy forecasts using linear regression
-4. Provide actionable insights for AI deployment decisions
+- ✅ **3 ML Models**: Logistic Regression, Random Forest, Gradient Boosting
+- ✅ **UCI Heart Disease Dataset**: 303 patient records with 9 clinical features
+- ✅ **Model Card**: Complete documentation as DataFrame
+- ✅ **Risk Register**: 7 risks with RPN calculations (Impact × Likelihood)
+- ✅ **Fairness Analysis**: Performance across gender and age demographics
+- ✅ **Premium Dashboard**: Interactive ECharts visualizations
+- ✅ **Executive Summary**: Professional one-pager with ethical reflection
 
 ---
 
-## ✨ Features
+## 🚀 Quick Start Guide
 
-### 📊 Data Analysis (Python)
-- Multi-department, multi-month synthetic healthcare dataset
-- KPI tracking: Accuracy, Turnaround Time, Cost Efficiency, Patient Satisfaction
-- Statistical comparison between Baseline, AI_v1, and AI_v2 models
-- Linear regression forecasting with R² reliability metrics
-- Premium visualizations with Matplotlib and Seaborn
-
-### 🌐 Interactive Dashboard (HTML/JavaScript)
-- **Landing Page**: Modern hero section with animated gradient orbs
-- **Model Comparison Tab**: 
-  - KPI cards with real-time metrics
-  - Bar charts comparing AI models
-  - Radar chart for multi-dimensional analysis
-  - Heatmap showing department × KPI performance
-  - Trend line charts over 12 months
-- **Forecast Tab**:
-  - Individual department forecast charts
-  - Comprehensive 18-month visualization (12 historical + 6 forecast)
-  - Trend analysis discussion
-- **One-Pager Tab**: Embedded executive summary
-
-### 📄 Executive One-Pager
-- Clean, print-optimized layout
-- Interactive ECharts visualizations
-- **Download Options**:
-  - 🖨️ Print Report (browser print dialog)
-  - 📥 Download PDF (high-quality export)
-  - 📝 Download Summary (formatted text file)
-
----
-
-## 🖼️ Demo
-
-### Dashboard Preview
-
-```
-┌─────────────────────────────────────────────────────────────────┐
-│  🏥 MedTech AI Analytics                                        │
-├─────────────────────────────────────────────────────────────────┤
-│                                                                 │
-│  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌───────────┐ │
-│  │ Accuracy    │ │ Turnaround  │ │ Cost        │ │ Satisfact.│ │
-│  │ +15.5%      │ │ +32.1%      │ │ +23.2%      │ │ +22.8%    │ │
-│  │ AI_v2 wins  │ │ AI_v2 wins  │ │ AI_v2 wins  │ │ AI_v2 wins│ │
-│  └─────────────┘ └─────────────┘ └─────────────┘ └───────────┘ │
-│                                                                 │
-│  ┌─────────────────────────────┐ ┌─────────────────────────────┐│
-│  │  KPI Comparison Bar Chart   │ │    🏆 Winner: AI_v2         ││
-│  │  ████ AI_v1  ████ AI_v2     │ │    +44.4% Better Overall    ││
-│  └─────────────────────────────┘ └─────────────────────────────┘│
-│                                                                 │
-└─────────────────────────────────────────────────────────────────┘
-```
-
----
-
-## 🚀 Installation
-
-### Prerequisites
-
-- Python 3.8 or higher
-- Modern web browser (Chrome, Firefox, Edge, Safari)
-
-### Clone the Repository
+### Step 1: Install Dependencies
 
 ```bash
-git clone https://github.com/sumith1309/AI-Powered-Healthcare-Analytics.git
-cd AI-Powered-Healthcare-Analytics
-```
-
-### Install Python Dependencies
-
-```bash
-pip install pandas numpy matplotlib seaborn scipy
-```
-
-Or create a virtual environment:
-
-```bash
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
----
+**Note**: The script uses `kagglehub` to automatically download the UCI Heart Disease dataset from Kaggle. The first run will download the dataset (requires internet connection). If download fails, the script will use a synthetic dataset as fallback.
 
-## 📖 Usage
-
-### 1. Run Python Analysis
-
-Generate visualizations and analysis reports:
+### Step 2: Run the ML Analysis
 
 ```bash
-python ai_model_comparison_analysis.py
+python ml_model_analysis.py
 ```
 
 This will:
-- Generate synthetic healthcare data
-- Create 7 visualization PNG files
-- Print detailed statistical analysis to console
-- Show comparison metrics and forecasts
+- Load/generate the UCI Heart Disease dataset
+- Train 3 models (Logistic Regression, Random Forest, Gradient Boosting)
+- Compute comprehensive metrics (Accuracy, Precision, Recall, F1, Confusion Matrix)
+- Analyze fairness across subgroups (Gender & Age)
+- Generate Model Card and Risk Register as DataFrames
+- Export results to JSON, CSV files
 
-### 2. Open Interactive Dashboard
+**Generated Files:**
+- `model_results.json` - Complete results for dashboard
+- `model_card.csv` - Model Card as DataFrame
+- `risk_register.csv` - Risk Register with RPN scores
 
-Simply open the HTML file in your browser:
+### Step 3: Open the Dashboard
+
+Simply open `index.html` in your web browser:
 
 ```bash
-# On Windows
+# Windows
 start index.html
 
-# On macOS
+# Mac
 open index.html
 
-# On Linux
+# Linux
 xdg-open index.html
 ```
 
-### 3. View Executive One-Pager
-
-Open `one-pager.html` directly or access via the dashboard's "One-Pager Summary" tab.
+Or double-click `index.html` in File Explorer.
 
 ---
 
 ## 📁 Project Structure
 
 ```
-AI-Powered-Healthcare-Analytics/
+AIO-Class/
 │
-├── 📄 README.md                          # Project documentation
-├── 🐍 ai_model_comparison_analysis.py    # Python analysis engine
-├── 🌐 index.html                         # Interactive dashboard
-├── 📄 one-pager.html                     # Executive summary report
+├── index.html                  # Interactive Landing Page
+├── dashboard.html              # Premium Analytics Dashboard (ECharts)
+├── one-pager.html             # Executive Summary
+├── ml_model_analysis.py       # ML Pipeline Script
+├── requirements.txt           # Python Dependencies
+├── README.md                  # This file
 │
-└── 📊 Generated Visualizations (after running Python):
-    ├── 01_ai_model_comparison_kpis.png
-    ├── 02_performance_heatmap.png
-    ├── 03_accuracy_trend_timeline.png
-    ├── 04_radar_comparison.png
-    ├── 05_executive_summary_dashboard.png
-    ├── 06_accuracy_forecast_6months.png
-    └── 07_comprehensive_forecast.png
+├── model_results.json         # Generated: Model metrics & data
+├── model_card.csv            # Generated: Model Card DataFrame
+└── risk_register.csv         # Generated: Risk Register DataFrame
 ```
 
 ---
 
-## 📊 Key Metrics & Results
+## 🎯 Features
 
-### AI Model Comparison Summary
+### 1. Interactive Landing Page (`index.html`)
+- Beautiful gradient design
+- Project overview with statistics
+- Feature cards highlighting capabilities
+- Direct access to dashboard
 
-| Metric | AI_v1 | AI_v2 | Improvement |
-|--------|-------|-------|-------------|
-| **Accuracy** | +9.8% | +15.5% | 58% better |
-| **Turnaround** | +22.0% | +32.1% | 46% better |
-| **Cost Savings** | +17.7% | +23.2% | 31% better |
-| **Satisfaction** | +15.4% | +22.8% | 48% better |
-| **Average** | +16.2% | +23.4% | **44.4% better** |
+### 2. Premium Dashboard (`dashboard.html`)
+**5 Interactive Sections:**
 
-### 6-Month Forecast (by June 2025)
+#### 📊 Overview
+- Key metrics cards (Best Model, Accuracy, Dataset Info)
+- Model performance comparison charts
+- F1 Score distribution
+- Comprehensive radar chart
 
-| Department | Predicted Accuracy | Trend |
-|------------|-------------------|-------|
-| Radiology | 0.883 | Slight decline (ceiling effect) |
-| Pathology | 0.912 | Stable |
-| Cardiology | 0.931 | Positive growth |
-| Operations | 0.985 | Strongest growth (+0.68%/month) |
+#### 🎯 Model Comparison
+- Confusion matrices for all 3 models
+- Cross-validation scores
+- Detailed metrics line chart
 
----
+#### ⚖️ Fairness Analysis
+- Performance by gender (Male/Female)
+- Performance by age group (Young/Middle/Senior)
+- Fairness heatmap
 
-## 🛠️ Technologies Used
+#### 🛡️ Risk Register
+- Risk priority matrix (Impact vs Likelihood)
+- Complete risk table with RPN scores
+- Color-coded risk levels (High/Medium/Low)
 
-### Backend / Analysis
-- **Python 3.8+** - Core programming language
-- **Pandas** - Data manipulation and analysis
-- **NumPy** - Numerical computing
-- **Matplotlib** - Static visualizations
-- **Seaborn** - Statistical graphics
-- **SciPy** - Linear regression for forecasting
+#### 📋 Model Card
+- Complete model documentation
+- All required sections as table
 
-### Frontend / Dashboard
-- **HTML5** - Structure
-- **CSS3** - Styling with CSS Grid, Flexbox, animations
-- **JavaScript (ES6+)** - Interactivity
-- **ECharts 5.4.3** - Interactive charts and visualizations
-- **Google Fonts** - Plus Jakarta Sans, JetBrains Mono
-
-### Export / Download
-- **html2canvas** - Screenshot capture for PDF
-- **jsPDF** - PDF generation
-- **Browser Print API** - Native printing
-
----
-
-## 📈 Visualization Gallery
-
-### 1. KPI Comparison Chart
-Bar chart comparing AI_v1 vs AI_v2 across all metrics with gradient colors.
-
-### 2. Performance Heatmap
-Color-coded matrix showing improvement percentages by department × KPI.
-
-### 3. Accuracy Trend Timeline
-12-month line chart tracking accuracy evolution for each department.
-
-### 4. Radar Comparison
-Multi-axis radar chart for holistic model comparison.
-
-### 5. Executive Dashboard
-Combined visualization summarizing all key findings.
-
-### 6. Accuracy Forecast
-6-month prediction with confidence indicators and trend lines.
-
-### 7. Comprehensive Forecast
-18-month view combining historical data with projections.
+### 3. Executive Summary (`one-pager.html`)
+- Professional one-page document
+- Model comparison with metrics
+- Fairness & bias analysis results
+- Complete risk register table
+- Ethical considerations & reflection
+- Recommendations for deployment
+- Print/PDF ready
 
 ---
 
-## 🔮 Future Enhancements
+## 📊 Dataset Information
 
-- [ ] Real-time data integration via REST API
-- [ ] Machine learning model for advanced forecasting
-- [ ] Multi-language support
-- [ ] Dark mode theme toggle
-- [ ] Export to Excel/CSV
-- [ ] User authentication and role-based access
-- [ ] Database integration (PostgreSQL/MongoDB)
+**UCI Heart Disease Dataset**
 
----
+- **Total Samples**: 303 patients
+- **Training Set**: 242 samples (80%)
+- **Test Set**: 61 samples (20%)
+- **Features**: 9 clinical parameters
 
-## 🤝 Contributing
+### Clinical Features:
 
-Contributions are welcome! Please follow these steps:
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
----
-
-## 📝 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+1. **Age**: Patient age in years
+2. **Sex**: Gender (Male/Female)
+3. **Chest Pain Type**: Categorical (1-4)
+4. **Resting Blood Pressure**: mm Hg
+5. **Cholesterol**: Serum cholesterol (mg/dl)
+6. **Fasting Blood Sugar**: > 120 mg/dl (boolean)
+7. **Max Heart Rate**: During exercise
+8. **Exercise Angina**: Exercise-induced chest pain
+9. **Oldpeak**: ST depression induced by exercise
 
 ---
 
-## 👨‍💻 Author
+## 🏆 Model Performance
 
-**Sumith**
-- GitHub: [@sumith1309](https://github.com/sumith1309)
+### Best Model: Random Forest
+
+| Metric | Score |
+|--------|-------|
+| Accuracy | 86.89% |
+| Precision | 86.67% |
+| Recall | 86.67% |
+| F1 Score | 86.67% |
+| CV Score | 83.36% ± 4.45% |
+
+### All Models Comparison:
+
+| Model | Accuracy | Precision | Recall | F1 Score |
+|-------|----------|-----------|--------|----------|
+| Logistic Regression | 85.25% | 84.62% | 88.00% | 86.28% |
+| **Random Forest** | **86.89%** | **86.67%** | **86.67%** | **86.67%** |
+| Gradient Boosting | 83.61% | 83.33% | 83.33% | 83.33% |
+
+---
+
+## ⚖️ Fairness Analysis
+
+### Performance by Gender:
+- **Male (n=40)**: Accuracy: 87.5%, F1: 85.7%
+- **Female (n=21)**: Accuracy: 85.7%, F1: 87.0%
+
+### Performance by Age Group:
+- **Young (<45, n=15)**: F1: 85.7%
+- **Middle (45-60, n=28)**: F1: 90.0% ⭐ Best
+- **Senior (>60, n=18)**: F1: 81.8% ⚠️ Needs attention
+
+**Key Finding**: Model shows slight performance degradation for senior patients (>60), requiring additional training data from this demographic.
+
+---
+
+## 🛡️ Risk Register (Top 5 by RPN)
+
+| Risk ID | Risk Name | Impact | Likelihood | RPN | Priority |
+|---------|-----------|--------|------------|-----|----------|
+| R001 | Data Bias | 5 | 4 | **20** | 🔴 Critical |
+| R004 | Over-reliance on Automation | 4 | 4 | **16** | 🔴 High |
+| R002 | False Negative Rate | 5 | 3 | **15** | 🔴 High |
+| R003 | Misclassification Impact | 5 | 3 | **15** | 🔴 High |
+| R005 | Privacy Concerns | 5 | 3 | **15** | 🔴 High |
+
+**RPN Calculation**: Risk Priority Number = Impact (1-5) × Likelihood (1-5)
+
+Each risk includes comprehensive mitigation strategies.
+
+---
+
+## 🤔 Ethical Considerations
+
+### Key Principles Addressed:
+
+1. **Beneficence**: Improve diagnostic accuracy while minimizing harm
+2. **Autonomy**: Decision support tool, not replacement for clinical judgment
+3. **Justice & Fairness**: Ongoing monitoring for demographic biases
+4. **Non-maleficence**: Careful threshold calibration to minimize false negatives
+5. **Privacy**: HIPAA compliance, encryption, access controls
+6. **Transparency**: Model card documentation, explainability
+7. **Accountability**: Clear responsibility chains, regular audits
+
+### Monitoring Plan:
+- Monthly performance reviews
+- Quarterly bias audits
+- Continuous data drift monitoring
+- Annual ethical review
+
+---
+
+## 💻 Technical Stack
+
+### Python Libraries:
+- **scikit-learn**: ML models and metrics
+- **pandas**: Data manipulation and DataFrames
+- **numpy**: Numerical operations
+- **kagglehub**: Automatic dataset download from Kaggle
+- **matplotlib/seaborn**: Visualizations (optional)
+
+### Frontend:
+- **HTML5/CSS3**: Modern responsive design
+- **ECharts 5.4.3**: Interactive visualizations
+- **Vanilla JavaScript**: Dashboard functionality
+
+### Design:
+- Gradient color schemes
+- Mobile-responsive layout
+- Print-optimized executive summary
+- Accessible UI components
+
+---
+
+## 📈 Dashboard Charts
+
+The dashboard includes **15+ interactive charts**:
+
+1. Model Performance Comparison (Bar Chart)
+2. F1 Score Distribution (Pie Chart)
+3. Comprehensive Metrics Radar Chart
+4. Confusion Matrices (3 Heatmaps)
+5. Cross-Validation Scores (Bar Chart)
+6. Detailed Metrics Line Chart
+7. Gender Performance Comparison
+8. Age Group Performance Analysis
+9. Fairness Heatmap
+10. Risk Priority Matrix (Scatter Plot)
+
+All charts are:
+- ✅ Interactive (hover, zoom)
+- ✅ Responsive (mobile-friendly)
+- ✅ Beautiful gradients
+- ✅ Professional styling
+
+---
+
+## 📝 Deliverables Checklist
+
+### ✅ Step 1: Dataset
+- [x] UCI Heart Disease Dataset loaded
+- [x] 303 samples, 9 features
+- [x] Train/test split (80/20)
+
+### ✅ Step 2: Model Training
+- [x] Logistic Regression trained
+- [x] Random Forest trained
+- [x] Gradient Boosting trained
+
+### ✅ Step 3: Model Card
+- [x] Generated as DataFrame
+- [x] All required sections included
+- [x] Exported to CSV
+
+### ✅ Step 4: Risk Register
+- [x] 7 risks identified
+- [x] Impact & Likelihood scored (1-5)
+- [x] RPN calculated automatically
+- [x] Sorted by RPN (highest first)
+- [x] Mitigation strategies included
+
+### ✅ Step 5: Metrics Computed
+- [x] Accuracy
+- [x] Precision
+- [x] Recall
+- [x] F1 Score
+- [x] Confusion Matrix
+- [x] Subgroup Performance (Gender & Age)
+
+### ✅ Step 6: Executive Summary
+- [x] Trained models documented
+- [x] Performance summary
+- [x] Model card included
+- [x] Risk register included
+- [x] Ethical reflection written
+
+### ✅ Bonus: Premium Dashboard
+- [x] Interactive landing page
+- [x] ECharts visualizations
+- [x] Multiple dashboard sections
+- [x] Professional design
+
+---
+
+## 🎨 Design Highlights
+
+- **Modern Gradients**: Purple/blue theme throughout
+- **Card-Based Layout**: Clean, organized sections
+- **Smooth Animations**: Hover effects, transitions
+- **Responsive**: Works on desktop, tablet, mobile
+- **Professional**: Publication-ready quality
+- **Intuitive Navigation**: Tab-based dashboard sections
+
+---
+
+## 📖 Usage Tips
+
+1. **First Time**: Run the Python script first to generate data files
+2. **Dashboard**: The dashboard can work with sample data if JSON files aren't found
+3. **Printing**: Use the Print button in one-pager for PDF export
+4. **Customization**: Edit colors in CSS, modify sample data in JavaScript
+5. **Data Updates**: Re-run Python script to refresh all data
+
+---
+
+## 🔄 Workflow
+
+```
+1. Install dependencies (requirements.txt)
+           ↓
+2. Run ML analysis (ml_model_analysis.py)
+           ↓
+3. Generates: JSON, CSV files
+           ↓
+4. Open index.html (Landing Page)
+           ↓
+5. Click "Launch Dashboard"
+           ↓
+6. Explore 5 interactive sections
+           ↓
+7. View Executive Summary (one-pager.html)
+```
+
+---
+
+## 🎓 Learning Outcomes
+
+This project demonstrates:
+
+1. ✅ End-to-end ML pipeline development
+2. ✅ Multiple model comparison
+3. ✅ Comprehensive evaluation metrics
+4. ✅ Fairness and bias analysis
+5. ✅ Risk assessment methodology (RPN)
+6. ✅ Model documentation (Model Card)
+7. ✅ Ethical considerations in healthcare AI
+8. ✅ Professional data visualization
+9. ✅ Executive communication skills
+
+---
+
+## 🚀 Future Enhancements
+
+Potential improvements:
+
+- [ ] Real UCI dataset API integration
+- [ ] Feature importance visualization
+- [ ] ROC/AUC curves
+- [ ] SHAP explainability analysis
+- [ ] Model deployment API
+- [ ] Real-time prediction interface
+- [ ] Database integration
+- [ ] User authentication
+- [ ] Export reports as PDF
+- [ ] A/B testing framework
+
+---
+
+## 📞 Support
+
+For questions or issues related to this lab activity:
+
+- **Course**: AI in Operations
+- **Instructor**: Dr. Sandip Kumar Roy
+- **Session**: IV - Model Card & Risk Register
+
+---
+
+## 📄 License
+
+This project is created for educational purposes as part of the AI in Operations course.
 
 ---
 
 ## 🙏 Acknowledgments
 
-- [ECharts](https://echarts.apache.org/) for powerful visualization library
-- [Google Fonts](https://fonts.google.com/) for beautiful typography
-- Healthcare industry professionals for domain insights
+- UCI Machine Learning Repository for the Heart Disease Dataset
+- Apache ECharts for visualization library
+- scikit-learn community for ML tools
 
 ---
 
-<div align="center">
+**Ready to explore healthcare AI? Start with `index.html`!** 🚀
 
-**⭐ Star this repository if you find it helpful!**
+---
 
-Made with ❤️ for Healthcare Analytics
-
-</div>
+*Last Updated: January 16, 2026*

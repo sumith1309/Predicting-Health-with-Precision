@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard | CardioAI Enterprise Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #7c3aed;
+            --accent: #06b6d4;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #0f172a;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --sidebar-width: 280px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-800);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Top Navigation */
+        .top-nav {
+            position: fixed;
+            top: 0;
+            left: var(--sidebar-width);
+            right: 0;
+            height: 70px;
+            background: white;
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            z-index: 100;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .page-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #dcfce7;
+            color: var(--success);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .nav-btn {
+            padding: 0.625rem 1.25rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: var(--sidebar-width);
+            background: white;
+            border-right: 1px solid var(--gray-200);
+            padding: 2rem 0;
+            overflow-y: auto;
+            z-index: 101;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .sidebar-logo-text {
+            font-size: 1.25rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sidebar-nav {
+            padding: 0 1rem;
+        }
+
+        .nav-section-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0 0.5rem;
+            margin: 1.5rem 0 0.75rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            color: var(--gray-700);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-bottom: 0.25rem;
+            font-weight: 500;
+            font-size: 0.9375rem;
+        }
+
+        .nav-item:hover {
+            background: var(--gray-100);
+            color: var(--primary);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, #dbeafe 0%, #e0e7ff 100%);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .nav-icon {
+            font-size: 1.25rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            margin-top: 70px;
+            padding: 2rem;
+            min-height: calc(100vh - 70px);
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Metrics Cards */
+        .metrics-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .metric-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.75rem;
+            border: 1px solid var(--gray-200);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .metric-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .metric-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .metric-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--gray-600);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .metric-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-change {
+            font-size: 0.875rem;
+            color: var(--success);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        /* Chart Containers */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(600px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .chart-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid var(--gray-200);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .chart-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chart-btn {
+            padding: 0.5rem 1rem;
+            background: var(--gray-100);
+            border: none;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--gray-700);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .chart-btn:hover {
+            background: var(--gray-200);
+        }
+
+        .chart-container {
+            width: 100%;
+            height: 400px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .full-width .chart-container {
+            height: 500px;
+        }
+
+        /* Table Styles */
+        .table-card {
+            background: white;
+            border-radius: 16px;
+            border: 1px solid var(--gray-200);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .table-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .table-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: var(--gray-50);
+        }
+
+        th {
+            padding: 1rem 1.5rem;
+            text-align: left;
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: var(--gray-700);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 2px solid var(--gray-200);
+        }
+
+        td {
+            padding: 1.25rem 1.5rem;
+            font-size: 0.9375rem;
+            color: var(--gray-800);
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        tr:hover {
+            background: var(--gray-50);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .risk-high {
+            color: var(--danger);
+            font-weight: 700;
+        }
+
+        .risk-medium {
+            color: var(--warning);
+            font-weight: 700;
+        }
+
+        .risk-low {
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .top-nav {
+                left: 0;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .metrics-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-logo">
+            <div class="sidebar-logo-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                        fill="white" />
+                </svg>
+            </div>
+            <div class="sidebar-logo-text">CardioAI</div>
+        </div>
+
+        <div class="sidebar-nav">
+            <div class="nav-section-title">Analytics</div>
+            <div class="nav-item active" data-section="overview">
+                <span class="nav-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                </span>
+                <span>Overview</span>
+            </div>
+            <div class="nav-item" data-section="models">
+                <span class="nav-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                    </svg>
+                </span>
+                <span>Model Comparison</span>
+            </div>
+            <div class="nav-item" data-section="fairness">
+                <span class="nav-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                </span>
+                <span>Fairness Analysis</span>
+            </div>
+
+            <div class="nav-section-title">Documentation</div>
+            <div class="nav-item" data-section="risks">
+                <span class="nav-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                </span>
+                <span>Risk Register</span>
+            </div>
+            <div class="nav-item" data-section="modelcard">
+                <span class="nav-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                </span>
+                <span>Model Card</span>
+            </div>
+
+            <div class="nav-section-title">External</div>
+            <div class="nav-item" onclick="window.location.href='index.html'">
+                <span class="nav-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                </span>
+                <span>Home</span>
+            </div>
+            <div class="nav-item" onclick="window.location.href='one-pager.html'">
+                <span class="nav-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                </span>
+                <span>Executive Summary</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Navigation -->
+    <div class="top-nav">
+        <div class="nav-left">
+            <h1 class="page-title">Analytics Dashboard</h1>
+        </div>
+        <div class="nav-right">
+            <div class="status-badge">
+                <span>●</span>
+                <span>Models Deployed</span>
+            </div>
+            <a href="one-pager.html" class="nav-btn">View Report</a>
+            <a href="index.html" class="nav-btn">← Back</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Overview Section -->
+        <div id="overview" class="content-section active">
+            <!-- Metrics Row -->
+            <div class="metrics-row">
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div>
+                            <div class="metric-label">Best Model</div>
+                            <div class="metric-value" id="bestModel">-</div>
+                        </div>
+                        <div class="metric-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="metric-change">
+                        <span>↑</span>
+                        <span>Highest F1 Score</span>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div>
+                            <div class="metric-label">Best F1 Score</div>
+                            <div class="metric-value" id="bestAccuracy">-</div>
+                        </div>
+                        <div class="metric-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="22" y1="12" x2="18" y2="12"></line>
+                                <line x1="6" y1="12" x2="2" y2="12"></line>
+                                <line x1="12" y1="6" x2="12" y2="2"></line>
+                                <line x1="12" y1="22" x2="12" y2="18"></line>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="metric-change">
+                        <span>↑</span>
+                        <span>Test Set Performance</span>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div>
+                            <div class="metric-label">Dataset Size</div>
+                            <div class="metric-value" id="datasetSize">1,025</div>
+                        </div>
+                        <div class="metric-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="metric-change">
+                        <span>↑</span>
+                        <span>Patient Records</span>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div>
+                            <div class="metric-label">Features</div>
+                            <div class="metric-value" id="numFeatures">13</div>
+                        </div>
+                        <div class="metric-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="metric-change">
+                        <span>↑</span>
+                        <span>Clinical Parameters</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Grid -->
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Model Performance Comparison</h3>
+                    </div>
+                    <div id="performanceChart" class="chart-container"></div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">F1 Score Distribution</h3>
+                    </div>
+                    <div id="f1Chart" class="chart-container"></div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card full-width">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Comprehensive Metrics Radar</h3>
+                    </div>
+                    <div id="radarChart" class="chart-container"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Models Section -->
+        <div id="models" class="content-section">
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Logistic Regression</h3>
+                    </div>
+                    <div id="confusionLR" class="chart-container"></div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Random Forest</h3>
+                    </div>
+                    <div id="confusionRF" class="chart-container"></div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Gradient Boosting</h3>
+                    </div>
+                    <div id="confusionGB" class="chart-container"></div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Cross-Validation Scores</h3>
+                    </div>
+                    <div id="cvChart" class="chart-container"></div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card full-width">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Detailed Metrics Comparison</h3>
+                    </div>
+                    <div id="detailedMetrics" class="chart-container"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fairness Section -->
+        <div id="fairness" class="content-section">
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Performance by Gender</h3>
+                    </div>
+                    <div id="genderChart" class="chart-container"></div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Performance by Age Group</h3>
+                    </div>
+                    <div id="ageChart" class="chart-container"></div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card full-width">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Subgroup Fairness Heatmap</h3>
+                    </div>
+                    <div id="fairnessHeatmap" class="chart-container"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Risk Register Section -->
+        <div id="risks" class="content-section">
+            <div class="charts-grid">
+                <div class="chart-card full-width">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Risk Priority Matrix</h3>
+                    </div>
+                    <div id="riskMatrix" class="chart-container"></div>
+                </div>
+            </div>
+
+            <div class="table-card">
+                <div class="table-header">
+                    <h3 class="table-title">Complete Risk Register</h3>
+                </div>
+                <div class="table-container">
+                    <table id="riskTable">
+                        <thead>
+                            <tr>
+                                <th>Risk ID</th>
+                                <th>Risk Name</th>
+                                <th>Impact</th>
+                                <th>Likelihood</th>
+                                <th>RPN</th>
+                                <th>Mitigation Strategy</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Model Card Section -->
+        <div id="modelcard" class="content-section">
+            <div class="table-card">
+                <div class="table-header">
+                    <h3 class="table-title">Model Card Documentation</h3>
+                </div>
+                <div class="table-container">
+                    <table id="modelCardTable">
+                        <thead>
+                            <tr>
+                                <th style="width: 30%;">Section</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample data
+        const sampleData = {
+            models: {
+                'Logistic Regression': {
+                    accuracy: 0.8634,
+                    precision: 0.8348,
+                    recall: 0.9143,
+                    f1_score: 0.8727,
+                    cv_score_mean: 0.8195,
+                    cv_score_std: 0.0203,
+                    confusion_matrix: [[81, 19], [9, 96]]
+                },
+                'Random Forest': {
+                    accuracy: 0.9366,
+                    precision: 0.9107,
+                    recall: 0.9714,
+                    f1_score: 0.9401,
+                    cv_score_mean: 0.9146,
+                    cv_score_std: 0.0116,
+                    confusion_matrix: [[90, 10], [3, 102]]
+                },
+                'Gradient Boosting': {
+                    accuracy: 0.9659,
+                    precision: 0.9537,
+                    recall: 0.9810,
+                    f1_score: 0.9671,
+                    cv_score_mean: 0.9744,
+                    cv_score_std: 0.0081,
+                    confusion_matrix: [[95, 5], [2, 103]]
+                }
+            },
+            best_model: 'Gradient Boosting',
+            subgroup_analysis: {
+                'Male': { count: 143, accuracy: 0.9650, precision: 0.9455, recall: 0.9630, f1_score: 0.9541 },
+                'Female': { count: 62, accuracy: 0.9677, precision: 0.9623, recall: 1.0000, f1_score: 0.9808 },
+                'Young (<45)': { count: 43, accuracy: 1.0000, precision: 1.0000, recall: 1.0000, f1_score: 1.0000 },
+                'Middle (45-60)': { count: 111, accuracy: 0.9459, precision: 0.9286, recall: 0.9630, f1_score: 0.9455 },
+                'Senior (>60)': { count: 51, accuracy: 0.9804, precision: 0.9545, recall: 1.0000, f1_score: 0.9767 }
+            }
+        };
+
+        // Risk data
+        const riskData = [
+            { id: 'R004', name: 'Over-reliance on Automation', impact: 4, likelihood: 4, rpn: 16, mitigation: 'Training for clinicians, clear documentation of limitations, emphasize assistive role' },
+            { id: 'R003', name: 'Misclassification Impact', impact: 5, likelihood: 3, rpn: 15, mitigation: 'Use model as decision support only, require clinical oversight, confidence thresholds' },
+            { id: 'R005', name: 'Privacy Concerns', impact: 5, likelihood: 3, rpn: 15, mitigation: 'Implement encryption, access controls, HIPAA compliance, audit logs' },
+            { id: 'R006', name: 'False Negative Rate', impact: 5, likelihood: 3, rpn: 15, mitigation: 'Set appropriate decision thresholds, prioritize sensitivity over specificity' },
+            { id: 'R002', name: 'Model Drift', impact: 4, likelihood: 3, rpn: 12, mitigation: 'Implement continuous monitoring, quarterly model retraining, performance alerts' },
+            { id: 'R007', name: 'Training Data Quality', impact: 3, likelihood: 4, rpn: 12, mitigation: 'Data validation pipelines, quality checks, missing data handling procedures' },
+            { id: 'R001', name: 'Data Bias', impact: 5, likelihood: 2, rpn: 10, mitigation: 'Class weights applied, regular bias audits, subgroup monitoring' }
+        ];
+
+        // Model card data
+        const modelCardData = [
+            ['Model Name & Version', 'Gradient Boosting v1.1 (Balanced)'],
+            ['Purpose', 'Predict presence of heart disease based on clinical parameters'],
+            ['Intended Users', 'Healthcare professionals, cardiologists, clinical decision support systems'],
+            ['Training Data', 'UCI Heart Disease Dataset - 820 training samples, 205 test samples'],
+            ['Features', '13 clinical features: age, sex, chest pain type, blood pressure, cholesterol, etc.'],
+            ['Accuracy', '96.59%'],
+            ['Precision', '95.37%'],
+            ['Recall', '98.10%'],
+            ['F1 Score', '96.71%'],
+            ['Cross-Validation', '97.44% ± 0.81%'],
+            ['Fairness Analysis', 'Performance analyzed across gender and age groups. All subgroups >93% accuracy.'],
+            ['Ethical Considerations', 'Model should assist, not replace, clinical judgment. Patient privacy must be protected.'],
+            ['Limitations', 'Limited to clinical features in dataset. May not generalize to all populations.'],
+            ['Monitoring Plan', 'Monthly performance review, quarterly bias audit, continuous data drift monitoring'],
+            ['Last Updated', new Date().toISOString().split('T')[0]]
+        ];
+
+        // Navigation
+        document.querySelectorAll('.nav-item[data-section]').forEach(item => {
+            item.addEventListener('click', () => {
+                const section = item.getAttribute('data-section');
+
+                document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+
+                document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+                document.getElementById(section).classList.add('active');
+
+                // Trigger chart resize
+                setTimeout(() => {
+                    window.dispatchEvent(new Event('resize'));
+                }, 100);
+            });
+        });
+
+        // Load data
+        async function loadData() {
+            try {
+                const response = await fetch('model_results.json');
+                if (response.ok) {
+                    return await response.json();
+                }
+            } catch (e) {
+                console.log('Using sample data');
+            }
+            return sampleData;
+        }
+
+        // Initialize
+        async function init() {
+            const data = await loadData();
+
+            // Update metrics
+            document.getElementById('bestModel').textContent = data.best_model.split(' ')[0] + ' ' + data.best_model.split(' ')[1];
+            document.getElementById('bestAccuracy').textContent = (data.models[data.best_model].f1_score * 100).toFixed(2) + '%';
+
+            // Create all charts
+            createPerformanceChart(data);
+            createF1Chart(data);
+            createRadarChart(data);
+            createConfusionMatrices(data);
+            createCVChart(data);
+            createDetailedMetrics(data);
+            createGenderChart(data);
+            createAgeChart(data);
+            createFairnessHeatmap(data);
+            createRiskMatrix();
+            populateRiskTable();
+            populateModelCard();
+        }
+
+        function createPerformanceChart(data) {
+            const chart = echarts.init(document.getElementById('performanceChart'));
+            const models = Object.keys(data.models);
+            const option = {
+                tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+                legend: { data: ['Accuracy', 'Precision', 'Recall', 'F1 Score'], bottom: 0 },
+                grid: { left: '3%', right: '4%', bottom: '15%', containLabel: true },
+                xAxis: { type: 'category', data: models, axisLabel: { rotate: 30 } },
+                yAxis: { type: 'value', min: 0.75, max: 1.0 },
+                series: [
+                    { name: 'Accuracy', type: 'bar', data: models.map(m => data.models[m].accuracy), itemStyle: { color: '#2563eb' } },
+                    { name: 'Precision', type: 'bar', data: models.map(m => data.models[m].precision), itemStyle: { color: '#7c3aed' } },
+                    { name: 'Recall', type: 'bar', data: models.map(m => data.models[m].recall), itemStyle: { color: '#06b6d4' } },
+                    { name: 'F1 Score', type: 'bar', data: models.map(m => data.models[m].f1_score), itemStyle: { color: '#10b981' } }
+                ]
+            };
+            chart.setOption(option);
+            window.addEventListener('resize', () => chart.resize());
+        }
+
+        function createF1Chart(data) {
+            const chart = echarts.init(document.getElementById('f1Chart'));
+            const models = Object.keys(data.models);
+            const option = {
+                tooltip: { trigger: 'item', formatter: '{b}: {c} ({d}%)' },
+                legend: { bottom: 0 },
+                series: [{
+                    type: 'pie',
+                    radius: ['40%', '70%'],
+                    avoidLabelOverlap: false,
+                    itemStyle: { borderRadius: 10, borderColor: '#fff', borderWidth: 2 },
+                    label: { show: true, formatter: '{b}\n{d}%' },
+                    data: models.map((m, i) => ({
+                        value: data.models[m].f1_score,
+                        name: m,
+                        itemStyle: { color: ['#2563eb', '#7c3aed', '#06b6d4'][i] }
+                    }))
+                }]
+            };
+            chart.setOption(option);
+            window.addEventListener('resize', () => chart.resize());
+        }
+
+        function createRadarChart(data) {
+            const chart = echarts.init(document.getElementById('radarChart'));
+            const models = Object.keys(data.models);
+            const option = {
+                tooltip: {},
+                legend: { data: models, bottom: 0 },
+                radar: {
+                    indicator: [
+                        { name: 'Accuracy', max: 1 },
+                        { name: 'Precision', max: 1 },
+                        { name: 'Recall', max: 1 },
+                        { name: 'F1 Score', max: 1 },
+                        { name: 'CV Score', max: 1 }
+                    ]
+                },
+                series: [{
+                    type: 'radar',
+                    data: models.map((m, i) => ({
+                        value: [
+                            data.models[m].accuracy,
+                            data.models[m].precision,
+                            data.models[m].recall,
+                            data.models[m].f1_score,
+                            data.models[m].cv_score_mean
+                        ],
+                        name: m,
+                        areaStyle: { opacity: 0.3 },
+                        itemStyle: { color: ['#2563eb', '#7c3aed', '#06b6d4'][i] }
+                    }))
+                }]
+            };
+            chart.setOption(option);
+            window.addEventListener('resize', () => chart.resize());
+        }
+
+        function createConfusionMatrices(data) {
+            const models = ['Logistic Regression', 'Random Forest', 'Gradient Boosting'];
+            const ids = ['confusionLR', 'confusionRF', 'confusionGB'];
+            const colors = ['#2563eb', '#7c3aed', '#06b6d4'];
+
+            models.forEach((model, idx) => {
+                const chart = echarts.init(document.getElementById(ids[idx]));
+                const cm = data.models[model].confusion_matrix;
+                const heatmapData = [];
+
+                for (let i = 0; i < 2; i++) {
+                    for (let j = 0; j < 2; j++) {
+                        heatmapData.push([j, 1 - i, cm[i][j]]);
+                    }
+                }
+
+                const option = {
+                    tooltip: { position: 'top' },
+                    grid: { height: '70%', top: '10%' },
+                    xAxis: { type: 'category', data: ['Predicted 0', 'Predicted 1'], splitArea: { show: true } },
+                    yAxis: { type: 'category', data: ['Actual 1', 'Actual 0'], splitArea: { show: true } },
+                    visualMap: { min: 0, max: 100, calculable: true, orient: 'horizontal', left: 'center', bottom: '5%', inRange: { color: ['#fff', colors[idx]] } },
+                    series: [{
+                        type: 'heatmap',
+                        data: heatmapData,
+                        label: { show: true, fontSize: 20, fontWeight: 'bold' },
+                        emphasis: { itemStyle: { shadowBlur: 10, shadowColor: 'rgba(0, 0, 0, 0.5)' } }
+                    }]
+                };
+                chart.setOption(option);
+                window.addEventListener('resize', () => chart.resize());
+            });
+        }
+
+        function createCVChart(data) {
+            const chart = echarts.init(document.getElementById('cvChart'));
+            const models = Object.keys(data.models);
+            const option = {
+                tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+                grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
+                xAxis: { type: 'category', data: models, axisLabel: { rotate: 30 } },
+                yAxis: { type: 'value', min: 0.75, max: 1.0 },
+                series: [{
+                    type: 'bar',
+                    data: models.map((m, i) => ({
+                        value: data.models[m].cv_score_mean,
+                        itemStyle: { color: ['#2563eb', '#7c3aed', '#06b6d4'][i] }
+                    })),
+                    label: { show: true, position: 'top', formatter: '{c}' }
+                }]
+            };
+            chart.setOption(option);
+            window.addEventListener('resize', () => chart.resize());
+        }
+
+        function createDetailedMetrics(data) {
+            const chart = echarts.init(document.getElementById('detailedMetrics'));
+            const models = Object.keys(data.models);
+            const metrics = ['accuracy', 'precision', 'recall', 'f1_score', 'cv_score_mean'];
+            const metricNames = ['Accuracy', 'Precision', 'Recall', 'F1 Score', 'CV Score'];
+
+            const option = {
+                tooltip: { trigger: 'axis' },
+                legend: { data: models, bottom: 0 },
+                grid: { left: '3%', right: '4%', bottom: '15%', containLabel: true },
+                xAxis: { type: 'category', data: metricNames },
+                yAxis: { type: 'value', min: 0.75, max: 1.0 },
+                series: models.map((m, i) => ({
+                    name: m,
+                    type: 'line',
+                    data: metrics.map(metric => data.models[m][metric]),
+                    smooth: true,
+                    lineStyle: { width: 3 },
+                    itemStyle: { color: ['#2563eb', '#7c3aed', '#06b6d4'][i] },
+                    areaStyle: { opacity: 0.1 }
+                }))
+            };
+            chart.setOption(option);
+            window.addEventListener('resize', () => chart.resize());
+        }
+
+        function createGenderChart(data) {
+            const chart = echarts.init(document.getElementById('genderChart'));
+            const genders = ['Male', 'Female'];
+            const metrics = ['accuracy', 'precision', 'recall', 'f1_score'];
+
+            const option = {
+                tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+                legend: { data: ['Accuracy', 'Precision', 'Recall', 'F1 Score'], bottom: 0 },
+                grid: { left: '3%', right: '4%', bottom: '15%', containLabel: true },
+                xAxis: { type: 'category', data: genders },
+                yAxis: { type: 'value', min: 0.85, max: 1.0 },
+                series: metrics.map((metric, i) => ({
+                    name: metric.charAt(0).toUpperCase() + metric.slice(1).replace('_', ' '),
+                    type: 'bar',
+                    data: genders.map(g => data.subgroup_analysis[g][metric]),
+                    itemStyle: { color: ['#2563eb', '#7c3aed', '#06b6d4', '#10b981'][i] }
+                }))
+            };
+            chart.setOption(option);
+            window.addEventListener('resize', () => chart.resize());
+        }
+
+        function createAgeChart(data) {
+            const chart = echarts.init(document.getElementById('ageChart'));
+            const ageGroups = ['Young (<45)', 'Middle (45-60)', 'Senior (>60)'];
+            const metrics = ['accuracy', 'precision', 'recall', 'f1_score'];
+
+            const option = {
+                tooltip: { trigger: 'axis' },
+                legend: { data: ['Accuracy', 'Precision', 'Recall', 'F1 Score'], bottom: 0 },
+                grid: { left: '3%', right: '4%', bottom: '15%', containLabel: true },
+                xAxis: { type: 'category', data: ageGroups, axisLabel: { rotate: 0 } },
+                yAxis: { type: 'value', min: 0.85, max: 1.0 },
+                series: metrics.map((metric, i) => ({
+                    name: metric.charAt(0).toUpperCase() + metric.slice(1).replace('_', ' '),
+                    type: 'line',
+                    data: ageGroups.map(g => data.subgroup_analysis[g][metric]),
+                    smooth: true,
+                    lineStyle: { width: 3 },
+                    itemStyle: { color: ['#2563eb', '#7c3aed', '#06b6d4', '#10b981'][i] }
+                }))
+            };
+            chart.setOption(option);
+            window.addEventListener('resize', () => chart.resize());
+        }
+
+        function createFairnessHeatmap(data) {
+            const chart = echarts.init(document.getElementById('fairnessHeatmap'));
+            const subgroups = Object.keys(data.subgroup_analysis);
+            const metrics = ['accuracy', 'precision', 'recall', 'f1_score'];
+            const heatmapData = [];
+
+            subgroups.forEach((sg, i) => {
+                metrics.forEach((m, j) => {
+                    heatmapData.push([j, i, data.subgroup_analysis[sg][m]]);
+                });
+            });
+
+            const option = {
+                tooltip: { position: 'top' },
+                grid: { height: '60%', top: '10%' },
+                xAxis: { type: 'category', data: ['Accuracy', 'Precision', 'Recall', 'F1 Score'] },
+                yAxis: { type: 'category', data: subgroups },
+                visualMap: { min: 0.85, max: 1.0, calculable: true, orient: 'horizontal', left: 'center', bottom: '5%' },
+                series: [{
+                    type: 'heatmap',
+                    data: heatmapData,
+                    label: { show: true, formatter: params => params.value[2].toFixed(3) },
+                    emphasis: { itemStyle: { shadowBlur: 10 } }
+                }]
+            };
+            chart.setOption(option);
+            window.addEventListener('resize', () => chart.resize());
+        }
+
+        function createRiskMatrix() {
+            const chart = echarts.init(document.getElementById('riskMatrix'));
+            const data = riskData.map(r => [r.likelihood, r.impact, r.rpn, r.name]);
+
+            const option = {
+                tooltip: {
+                    formatter: params => `${params.data[3]}<br/>Impact: ${params.data[1]}<br/>Likelihood: ${params.data[0]}<br/>RPN: ${params.data[2]}`
+                },
+                grid: { left: '10%', right: '10%', top: '10%', bottom: '10%' },
+                xAxis: { name: 'Likelihood', min: 0, max: 6, interval: 1 },
+                yAxis: { name: 'Impact', min: 0, max: 6, interval: 1 },
+                series: [{
+                    type: 'scatter',
+                    symbolSize: params => params[2] * 4,
+                    data: data,
+                    itemStyle: {
+                        color: params => {
+                            const rpn = params.data[2];
+                            if (rpn >= 15) return '#ef4444';
+                            if (rpn >= 10) return '#f59e0b';
+                            return '#10b981';
+                        }
+                    },
+                    label: {
+                        show: true,
+                        formatter: params => params.data[3].split(' ')[0],
+                        position: 'top'
+                    }
+                }]
+            };
+            chart.setOption(option);
+            window.addEventListener('resize', () => chart.resize());
+        }
+
+        function populateRiskTable() {
+            const tbody = document.querySelector('#riskTable tbody');
+            riskData.forEach(risk => {
+                const tr = document.createElement('tr');
+                const rpnClass = risk.rpn >= 15 ? 'risk-high' : risk.rpn >= 10 ? 'risk-medium' : 'risk-low';
+                tr.innerHTML = `
+                    <td><strong>${risk.id}</strong></td>
+                    <td>${risk.name}</td>
+                    <td>${risk.impact}</td>
+                    <td>${risk.likelihood}</td>
+                    <td class="${rpnClass}">${risk.rpn}</td>
+                    <td>${risk.mitigation}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function populateModelCard() {
+            const tbody = document.querySelector('#modelCardTable tbody');
+            modelCardData.forEach(([section, details]) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${section}</strong></td>
+                    <td>${details}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Initialize
+        window.addEventListener('load', init);
+    </script>
+</body>
+
+</html>

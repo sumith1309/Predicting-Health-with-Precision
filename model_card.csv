@@ -1,0 +1,17 @@
+Section,Details
+Model Name & Version,Gradient Boosting v1.1 (Balanced)
+Purpose,Predict presence of heart disease based on clinical parameters
+Intended Users,"Healthcare professionals, cardiologists, clinical decision support systems"
+Training Data Description,UCI Heart Disease Dataset - Clinical parameters from patients
+Training Data Size,"820 training samples, 205 test samples"
+Features,"13 features: age, sex, chest_pain_type, resting_blood_pressure, cholestoral..."
+Accuracy,0.9659 (96.59%)
+Precision,0.9537 (95.37%)
+Recall,0.9810 (98.10%)
+F1 Score,0.9671 (96.71%)
+Cross-Validation Score,0.9744 ± 0.0081
+Fairness Analysis,Performance analyzed across gender and age groups. Variations observed in subgroups.
+Ethical Considerations,"Model should assist, not replace, clinical judgment. Patient privacy must be protected."
+Limitations,Limited to clinical features in dataset. May not generalize to all populations.
+Monitoring Plan,"Monthly performance review, quarterly bias audit, continuous data drift monitoring"
+Last Updated,2026-01-16

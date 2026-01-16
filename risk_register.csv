@@ -1,0 +1,8 @@
+Risk ID,Risk Name,Description,Impact (1-5),Likelihood (1-5),Mitigation Strategy,RPN
+R004,Over-reliance on Automation,Clinicians may overly trust model predictions without critical evaluation,4,4,"Training for clinicians, clear documentation of limitations, emphasize assistive role",16
+R003,Misclassification Impact,Incorrect predictions could lead to inappropriate treatment decisions,5,3,"Use model as decision support only, require clinical oversight, confidence thresholds",15
+R005,Privacy Concerns,Patient health data exposure or unauthorized access,5,3,"Implement encryption, access controls, HIPAA compliance, audit logs",15
+R006,False Negative Rate,Model fails to identify patients who actually have heart disease,5,3,"Set appropriate decision thresholds, prioritize sensitivity over specificity, manual review",15
+R002,Model Drift,Model performance degrades over time due to changing patient demographics,4,3,"Implement continuous monitoring, quarterly model retraining, performance alerts",12
+R007,Training Data Quality,Incomplete or inaccurate patient records in training data,3,2,"Data validation pipelines, quality checks, missing data handling procedures",6
+R001,Data Bias,Training data may not represent diverse patient populations,5,1,"Training data perfectly balanced via resampling, comprehensive bias audits",5

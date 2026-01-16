@@ -1,0 +1,118 @@
+{
+  "models": {
+    "Logistic Regression": {
+      "accuracy": 0.8634146341463415,
+      "precision": 0.8347826086956521,
+      "recall": 0.9142857142857143,
+      "f1_score": 0.8727272727272727,
+      "cv_score_mean": 0.8195121951219513,
+      "cv_score_std": 0.020260058202239178,
+      "confusion_matrix": [
+        [
+          81,
+          19
+        ],
+        [
+          9,
+          96
+        ]
+      ]
+    },
+    "Random Forest": {
+      "accuracy": 0.9365853658536586,
+      "precision": 0.9107142857142857,
+      "recall": 0.9714285714285714,
+      "f1_score": 0.9400921658986174,
+      "cv_score_mean": 0.9146341463414634,
+      "cv_score_std": 0.011569308512811153,
+      "confusion_matrix": [
+        [
+          90,
+          10
+        ],
+        [
+          3,
+          102
+        ]
+      ]
+    },
+    "Gradient Boosting": {
+      "accuracy": 0.9658536585365853,
+      "precision": 0.9537037037037037,
+      "recall": 0.9809523809523809,
+      "f1_score": 0.9671361502347416,
+      "cv_score_mean": 0.9743902439024389,
+      "cv_score_std": 0.008089328756964397,
+      "confusion_matrix": [
+        [
+          95,
+          5
+        ],
+        [
+          2,
+          103
+        ]
+      ]
+    }
+  },
+  "best_model": "Gradient Boosting",
+  "dataset_info": {
+    "total_samples": 1025,
+    "training_samples": 820,
+    "test_samples": 205,
+    "features": [
+      "age",
+      "sex",
+      "chest_pain_type",
+      "resting_blood_pressure",
+      "cholestoral",
+      "fasting_blood_sugar",
+      "rest_ecg",
+      "max_heart_rate",
+      "exercise_induced_angina",
+      "oldpeak",
+      "slope",
+      "vessels_colored_by_flourosopy",
+      "thalassemia"
+    ],
+    "num_features": 13
+  },
+  "timestamp": "2026-01-16T13:43:52.186648",
+  "subgroup_analysis": {
+    "Female": {
+      "count": 62,
+      "accuracy": 0.967741935483871,
+      "precision": 0.9622641509433962,
+      "recall": 1.0,
+      "f1_score": 0.9807692307692307
+    },
+    "Male": {
+      "count": 143,
+      "accuracy": 0.965034965034965,
+      "precision": 0.9454545454545454,
+      "recall": 0.9629629629629629,
+      "f1_score": 0.9541284403669724
+    },
+    "Senior (>60)": {
+      "count": 51,
+      "accuracy": 0.9803921568627451,
+      "precision": 0.9545454545454546,
+      "recall": 1.0,
+      "f1_score": 0.9767441860465117
+    },
+    "Middle (45-60)": {
+      "count": 111,
+      "accuracy": 0.9459459459459459,
+      "precision": 0.9285714285714286,
+      "recall": 0.9629629629629629,
+      "f1_score": 0.9454545454545454
+    },
+    "Young (<45)": {
+      "count": 43,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    }
+  }
+}
